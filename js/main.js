@@ -55,7 +55,7 @@ const SCENES = {
     base: "videos/demo_scenes/up1",
   },
   twinpeaks: {
-    title: "Twin Peaks (1990)",
+    title: "West Side Story (1961)",
     base: "videos/demo_scenes/twinpeaks",
   },
   couch1: {
@@ -85,10 +85,14 @@ const SCENES = {
     plot: "ridge",
     shots: ["two-shot", "ots-a", "ots-b", "cu-a"],
   },
-  favorite: {
-    title: "The Sound of Music — My Favorite Things (1965)",
-    base: "videos/demo_scenes/favorite",
-    plot: "cu",
+  blood: {
+    title: "There Will Be Blood (2007)",
+    base: "videos/demo_scenes/blood",
+    shots: ["two-shot", "ots-a", "ots-b"],
+  },
+  basterds: {
+    title: "Inglourious Basterds (2009)",
+    base: "videos/demo_scenes/basterds",
     shots: ["two-shot", "cu-a", "cu-b"],
   },
   edelweiss: {
@@ -359,7 +363,7 @@ function sceneBase() {
   return SCENES[currentScene].base;
 }
 
-const ASSET = "v=fix113";
+const ASSET = "v=fix125";
 const DEMO_CONFIG = window.DEMO_CONFIG || null;
 
 function shotVideo(id) {

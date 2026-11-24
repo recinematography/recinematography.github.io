@@ -3,19 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>One Recording, Many Cameras</title>
-  <meta name="description" content="Audio-grounded novel-view synthesis for dialogue re-cinematography. Synthesize cinematic multi-camera coverage from a single recorded take." />
-  <meta name="author" content="Anonymous Author(s)" />
+  <title>One Take, Many Cameras</title>
+  <meta name="description" content="Audio-grounded shot synthesis for dialogue re-cinematography. Synthesize cinematic multi-camera coverage from a single recorded take." />
+  <meta name="author" content="Anthony Chen, Naomi Ken Korem, Matan Ben-Yosef, Tavi Halperin, Urska Jelercic, Ofir Bibi, Daniel Cohen-Or, Or Patashnik, Maneesh Agrawala" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/style.css?v=fix118" />
+  <link rel="stylesheet" href="css/style.css?v=fix138" />
 </head>
 <body class="page-public">
   <main>
     <header class="title">
       <div class="wrap">
-        <h1>One Recording, Many Cameras</h1>
-        <p class="subtitle">Audio-Grounded Novel-View Synthesis for Dialogue Re-Cinematography</p>
-        <p class="authors">Anonymous Author(s)</p>
+        <h1>One Take, Many Cameras</h1>
+        <p class="subtitle">Audio-Grounded Shot Synthesis for Dialogue Re-Cinematography</p>
+        <p class="authors">
+          <span class="author"><a href="https://atchen.com" target="_blank" rel="noopener">Anthony Chen</a><sup>1,2*</sup></span>
+          <span class="author"><a href="https://github.com/Naomi-Ken-Korem" target="_blank" rel="noopener">Naomi Ken Korem</a><sup>2</sup></span>
+          <span class="author"><a href="https://github.com/matanby" target="_blank" rel="noopener">Matan Ben-Yosef</a><sup>2</sup></span>
+          <span class="author"><a href="https://tavihalperin.me/" target="_blank" rel="noopener">Tavi Halperin</a><sup>2</sup></span>
+          <span class="author"><a href="http://www-f1.ijs.si/~urska/" target="_blank" rel="noopener">Urska Jelercic</a><sup>2</sup></span>
+          <span class="author"><a href="https://github.com/ofirbb" target="_blank" rel="noopener">Ofir Bibi</a><sup>2</sup></span>
+          <span class="author"><a href="https://danielcohenor.com/" target="_blank" rel="noopener">Daniel Cohen-Or</a><sup>3</sup></span>
+          <span class="author"><a href="https://orpatashnik.github.io/" target="_blank" rel="noopener">Or Patashnik</a><sup>3</sup></span>
+          <span class="author"><a href="https://graphics.stanford.edu/~maneesh/" target="_blank" rel="noopener">Maneesh Agrawala</a><sup>1</sup></span>
+        </p>
+        <p class="affiliations"><span><sup>1</sup>Stanford University</span> <span><sup>2</sup>LTX</span> <span><sup>3</sup>Tel Aviv University</span></p>
+        <p class="author-note"><sup>*</sup>Work done during a visit to Stanford University and an internship at LTX.</p>
+        <!-- Links: set href and remove aria-disabled / is-soon when the paper and code are public. -->
+        <div class="link-buttons">
+          <a class="link-btn is-soon" href="#" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Paper</span></a>
+          <a class="link-btn is-soon" href="#" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span>Code</span></a>
+        </div>
       </div>
     </header>
 
@@ -23,7 +40,7 @@
       <div class="wrap">
         <h2>Abstract</h2>
         <div class="prose">
-          <p>Dialogue video editing relies on multiple camera views to cut between speakers. Capturing such coverage is costly and often unavailable. We introduce <strong>dialogue re-cinematography</strong>, the task of synthesizing missing cinematic coverage from a single source dialogue video recording. Unlike existing novel-view video generation methods, dialogue re-cinematography must preserve the recorded speech, timing, gestures, and reactions under substantial viewpoint changes. This is challenging because novel viewpoints expose facial regions that are unseen in the source recording, requiring the model to hallucinate realistic appearance and motions for these regions. But, speech audio is invariant to viewpoint. Therefore, our approach is to treat this audio as a common anchor linking all possible views of a recorded performance. This viewpoint-independent representation enables consistent lip articulation even when the target view reveals facial regions that are entirely unseen in the source recording. We combine this audio anchor with source-video conditioning, which preserves the recorded timing, gestures, and reactions, while a target-view reference image specifies the desired novel viewpoint. Since naively applying audio guidance can animate silent participants in multi-person scenes, we introduce speaker-aware audio gating that selectively suppresses audio conditioning for non-speaking faces. Experiments on paired multi-view dialogue data and in-the-wild videos demonstrate that our approach synthesizes faithful cinematic coverage, improving lip synchronization on heavily occluded faces by over 40% and reducing false speech animation on silent listeners by over 70%, enabling multi-shot dialogue coverage from a single recorded take.</p>
+          <p>Creating a dialogue scene typically requires cutting between multiple views (e.g., close-ups, medium shots, and over-the-shoulder shots) of the actors. Yet capturing such coverage is costly and in many settings unavailable. We study <em>dialogue re-cinematography</em>: synthesizing additional shots from a single wide-angle dialogue video. Existing video generators can synthesize new shots, but rely on visual cues alone, so when the source video barely shows the lips, the generated lip motion fails to match the speech. Our key observation is that the speech audio is view-invariant: it constrains lip motion in any target view. Building on this insight, we adapt a pretrained audio-visual diffusion model to generate the new shot from a target frame that specifies the view, a source video that contains the performance, and the speech audio that drives lip motion. In multi-person scenes, however, pretrained audio-visual models drive every visible face with the same speech, causing <em>speech leakage</em>, where silent listeners mouth the speaker&rsquo;s words. We therefore introduce speaker-aware audio gating, a training-free module that lets the audio drive only the faces that speak in the target shot. On a cinematic paired-view benchmark spanning diverse viewpoints and framings, our method lowers perceptual error by 59%, landmark error by 56%, and speech leakage by 97% relative to the strongest baseline, Wan&nbsp;3.0. Our method also remains robust on in-the-wild scenes, highlighting its potential for film post-production.</p>
         </div>
       </div>
     </section>
@@ -32,7 +49,7 @@
       <div class="wrap demo-wrap">
         <div class="demo-heading">
           <h2>Interactive demo</h2>
-          <p class="lede">Click a camera to switch views · click the monitor to play or pause.</p>
+          <p class="lede">One input take, every generated shot side by side · click any view to play or pause them together.</p>
         </div>
         <div class="demo-shell">
           <div class="demo-bar">
@@ -42,16 +59,11 @@
                   <span class="scene-group-label">Conversation</span>
                   <div class="scene-group-tabs">
                     <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="couch2">Breakfast at Tiffany's (1961)</button>
+                    <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="twinpeaks">West Side Story (1961)</button>
                     <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="harry">When Harry Met Sally (1989)</button>
-                    <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="twinpeaks">Twin Peaks (1990)</button>
                     <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="sunshine">Eternal Sunshine of the Spotless Mind (2004)</button>
-                  </div>
-                </div>
-                <div class="scene-group" role="presentation">
-                  <span class="scene-group-label">Cartoons</span>
-                  <div class="scene-group-tabs">
-                    <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="panda">Kung Fu Panda (2008)</button>
-                    <button type="button" class="scene-tab on" role="tab" aria-selected="true" data-scene="up1">Up (2009)</button>
+                    <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="blood">There Will Be Blood (2007)</button>
+                    <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="basterds">Inglourious Basterds (2009)</button>
                   </div>
                 </div>
               </div>
@@ -60,7 +72,6 @@
                   <span class="scene-group-label">Singing</span>
                   <div class="scene-group-tabs">
                     <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="stagebw">West Side Story (1961)</button>
-                    <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="favorite">The Sound of Music — My Favorite Things (1965)</button>
                     <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="hsm">High School Musical 2 (2007)</button>
                     <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="lalaland">La La Land (2016)</button>
                   </div>
@@ -72,122 +83,26 @@
                     <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="couch1">Singin' in the Rain — Good Morning (1952)</button>
                   </div>
                 </div>
+                <div class="scene-group" role="presentation">
+                  <span class="scene-group-label">Cartoons</span>
+                  <div class="scene-group-tabs">
+                    <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="panda">Kung Fu Panda (2008)</button>
+                    <button type="button" class="scene-tab on" role="tab" aria-selected="true" data-scene="up1">Up (2009)</button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-          <div class="demo-grid">
-            <div class="monitor">
-              <div class="monitor-stack">
-                <div class="screen is-paused" id="monitor-screen">
-                  <video id="monitor-video" playsinline loop muted preload="auto" poster="videos/demo_scenes/up1/source.jpg" src="videos/demo_scenes/up1/two-shot.mp4?v=fix113"></video>
-                  <img id="monitor-still" alt="" src="videos/demo_scenes/up1/source.jpg" />
-                  <div class="screen-hud"><span id="hud-code">Source</span></div>
-                  <span class="screen-play" aria-hidden="true"></span>
-                </div>
-                <p id="monitor-caption" class="monitor-caption">Up (2009)</p>
-              </div>
-            </div>
-            <div class="plot">
-              <svg id="camera-plot" viewBox="0 78 400 262" role="img" aria-label="Camera plot">
-                <defs>
-                  <filter id="cam-shadow" x="-50%" y="-50%" width="200%" height="200%">
-                    <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#000" flood-opacity="0.14"/>
-                  </filter>
-                  <linearGradient id="cone-grad-two-shot" gradientUnits="userSpaceOnUse" x1="200" y1="292" x2="200" y2="129">
-                    <stop offset="0%" stop-color="#0071e3" stop-opacity="0.28"/>
-                    <stop offset="70%" stop-color="#0071e3" stop-opacity="0.10"/>
-                    <stop offset="100%" stop-color="#0071e3" stop-opacity="0"/>
-                  </linearGradient>
-                  <linearGradient id="cone-grad-ots-b" gradientUnits="userSpaceOnUse" x1="88" y1="236" x2="208" y2="170">
-                    <stop offset="0%" stop-color="#0071e3" stop-opacity="0.28"/>
-                    <stop offset="70%" stop-color="#0071e3" stop-opacity="0.10"/>
-                    <stop offset="100%" stop-color="#0071e3" stop-opacity="0"/>
-                  </linearGradient>
-                  <linearGradient id="cone-grad-cu-b" gradientUnits="userSpaceOnUse" x1="128" y1="208" x2="274" y2="155">
-                    <stop offset="0%" stop-color="#0071e3" stop-opacity="0.28"/>
-                    <stop offset="70%" stop-color="#0071e3" stop-opacity="0.10"/>
-                    <stop offset="100%" stop-color="#0071e3" stop-opacity="0"/>
-                  </linearGradient>
-                  <linearGradient id="cone-grad-ots-a" gradientUnits="userSpaceOnUse" x1="312" y1="236" x2="192" y2="170">
-                    <stop offset="0%" stop-color="#0071e3" stop-opacity="0.28"/>
-                    <stop offset="70%" stop-color="#0071e3" stop-opacity="0.10"/>
-                    <stop offset="100%" stop-color="#0071e3" stop-opacity="0"/>
-                  </linearGradient>
-                  <linearGradient id="cone-grad-cu-a" gradientUnits="userSpaceOnUse" x1="272" y1="208" x2="126" y2="155">
-                    <stop offset="0%" stop-color="#0071e3" stop-opacity="0.28"/>
-                    <stop offset="70%" stop-color="#0071e3" stop-opacity="0.10"/>
-                    <stop offset="100%" stop-color="#0071e3" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <rect x="0" y="78" width="400" height="262" rx="16" fill="#fff"/>
-                <ellipse id="plot-floor" cx="200" cy="170" rx="92" ry="70" fill="#f5f5f7"/>
-
-                <g id="plot-subjects">
-                  <circle id="plot-subj-a" cx="168" cy="170" r="15" fill="#1d1d1f"/>
-                  <text id="plot-subj-a-label" x="168" y="174" text-anchor="middle" fill="#fff" font-size="11" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, Helvetica, sans-serif">A</text>
-                  <circle id="plot-subj-b" cx="232" cy="170" r="15" fill="#6e6e73"/>
-                  <text id="plot-subj-b-label" x="232" y="174" text-anchor="middle" fill="#fff" font-size="11" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, Helvetica, sans-serif">B</text>
-                </g>
-
-                <path class="cone show" data-shot="two-shot" fill="url(#cone-grad-two-shot)" d="M125 129 L200 292 L275 129"/>
-                <path class="cone" data-shot="ots-b" fill="url(#cone-grad-ots-b)" d="M186 148 L88 236 L230 192"/>
-                <path class="cone" data-shot="cu-b" fill="url(#cone-grad-cu-b)" d="M263 124 L128 208 L285 186"/>
-                <path class="cone" data-shot="ots-a" fill="url(#cone-grad-ots-a)" d="M214 148 L312 236 L170 192"/>
-                <path class="cone" data-shot="cu-a" fill="url(#cone-grad-cu-a)" d="M115 186 L272 208 L137 124"/>
-
-                <g class="cam source-cam active" data-shot="two-shot" tabindex="0" role="button" aria-label="Source">
-                  <circle class="cam-hit" cx="200" cy="292" r="16"/>
-                  <g class="cam-icon" filter="url(#cam-shadow)" transform="translate(200,292) rotate(-90) scale(1.12)">
-                    <rect class="cam-body" x="-7.5" y="-4.5" width="10" height="9" rx="1.6"/>
-                    <path class="cam-body" d="M2.3 -2.05 L8.1 -4.55 C8.5 -4.75 8.9 -4.55 8.9 -4.05 L8.9 4.05 C8.9 4.55 8.5 4.75 8.1 4.55 L2.3 2.05 Z"/>
-                    <path class="cam-body" d="M-5.2 -4.5 L-5.2 -7.55 C-5.2 -8.1 -4.8 -8.45 -4.25 -8.45 L-1.55 -8.45 C-1 -8.45 -0.6 -8.1 -0.6 -7.55 L-0.6 -4.5 L-1.95 -4.5 L-1.95 -6.6 L-3.85 -6.6 L-3.85 -4.5 Z"/>
-                    <rect class="cam-body" x="-9.3" y="-1.55" width="2.1" height="3.1" rx="0.5"/>
-                  </g>
-                  <text class="cam-label" x="216" y="296" text-anchor="start">Source</text>
-                </g>
-                <g class="cam" data-shot="ots-b" tabindex="0" role="button" aria-label="OTS B">
-                  <circle class="cam-hit" cx="88" cy="236" r="16"/>
-                  <g class="cam-icon" filter="url(#cam-shadow)" transform="translate(88,236) rotate(-24.6)">
-                    <rect class="cam-body" x="-7.5" y="-4.5" width="10" height="9" rx="1.6"/>
-                    <path class="cam-body" d="M2.3 -2.05 L8.1 -4.55 C8.5 -4.75 8.9 -4.55 8.9 -4.05 L8.9 4.05 C8.9 4.55 8.5 4.75 8.1 4.55 L2.3 2.05 Z"/>
-                    <path class="cam-body" d="M-5.2 -4.5 L-5.2 -7.55 C-5.2 -8.1 -4.8 -8.45 -4.25 -8.45 L-1.55 -8.45 C-1 -8.45 -0.6 -8.1 -0.6 -7.55 L-0.6 -4.5 L-1.95 -4.5 L-1.95 -6.6 L-3.85 -6.6 L-3.85 -4.5 Z"/>
-                    <rect class="cam-body" x="-9.3" y="-1.55" width="2.1" height="3.1" rx="0.5"/>
-                  </g>
-                  <text class="cam-label" x="74" y="240" text-anchor="end">OTS B</text>
-                </g>
-                <g class="cam" data-shot="cu-b" tabindex="0" role="button" aria-label="CU B">
-                  <circle class="cam-hit" cx="128" cy="208" r="16"/>
-                  <g class="cam-icon" filter="url(#cam-shadow)" transform="translate(128,208) rotate(-20.1)">
-                    <rect class="cam-body" x="-7.5" y="-4.5" width="10" height="9" rx="1.6"/>
-                    <path class="cam-body" d="M2.3 -2.05 L8.1 -4.55 C8.5 -4.75 8.9 -4.55 8.9 -4.05 L8.9 4.05 C8.9 4.55 8.5 4.75 8.1 4.55 L2.3 2.05 Z"/>
-                    <path class="cam-body" d="M-5.2 -4.5 L-5.2 -7.55 C-5.2 -8.1 -4.8 -8.45 -4.25 -8.45 L-1.55 -8.45 C-1 -8.45 -0.6 -8.1 -0.6 -7.55 L-0.6 -4.5 L-1.95 -4.5 L-1.95 -6.6 L-3.85 -6.6 L-3.85 -4.5 Z"/>
-                    <rect class="cam-body" x="-9.3" y="-1.55" width="2.1" height="3.1" rx="0.5"/>
-                  </g>
-                  <text class="cam-label" x="114" y="212" text-anchor="end">CU B</text>
-                </g>
-                <g class="cam" data-shot="ots-a" tabindex="0" role="button" aria-label="OTS A">
-                  <circle class="cam-hit" cx="312" cy="236" r="16"/>
-                  <g class="cam-icon" filter="url(#cam-shadow)" transform="translate(312,236) rotate(-155.4)">
-                    <rect class="cam-body" x="-7.5" y="-4.5" width="10" height="9" rx="1.6"/>
-                    <path class="cam-body" d="M2.3 -2.05 L8.1 -4.55 C8.5 -4.75 8.9 -4.55 8.9 -4.05 L8.9 4.05 C8.9 4.55 8.5 4.75 8.1 4.55 L2.3 2.05 Z"/>
-                    <path class="cam-body" d="M-5.2 -4.5 L-5.2 -7.55 C-5.2 -8.1 -4.8 -8.45 -4.25 -8.45 L-1.55 -8.45 C-1 -8.45 -0.6 -8.1 -0.6 -7.55 L-0.6 -4.5 L-1.95 -4.5 L-1.95 -6.6 L-3.85 -6.6 L-3.85 -4.5 Z"/>
-                    <rect class="cam-body" x="-9.3" y="-1.55" width="2.1" height="3.1" rx="0.5"/>
-                  </g>
-                  <text class="cam-label" x="326" y="240" text-anchor="start">OTS A</text>
-                </g>
-                <g class="cam" data-shot="cu-a" tabindex="0" role="button" aria-label="CU A">
-                  <circle class="cam-hit" cx="272" cy="208" r="16"/>
-                  <g class="cam-icon" filter="url(#cam-shadow)" transform="translate(272,208) rotate(-159.9)">
-                    <rect class="cam-body" x="-7.5" y="-4.5" width="10" height="9" rx="1.6"/>
-                    <path class="cam-body" d="M2.3 -2.05 L8.1 -4.55 C8.5 -4.75 8.9 -4.55 8.9 -4.05 L8.9 4.05 C8.9 4.55 8.5 4.75 8.1 4.55 L2.3 2.05 Z"/>
-                    <path class="cam-body" d="M-5.2 -4.5 L-5.2 -7.55 C-5.2 -8.1 -4.8 -8.45 -4.25 -8.45 L-1.55 -8.45 C-1 -8.45 -0.6 -8.1 -0.6 -7.55 L-0.6 -4.5 L-1.95 -4.5 L-1.95 -6.6 L-3.85 -6.6 L-3.85 -4.5 Z"/>
-                    <rect class="cam-body" x="-9.3" y="-1.55" width="2.1" height="3.1" rx="0.5"/>
-                  </g>
-                  <text class="cam-label" x="286" y="212" text-anchor="start">CU A</text>
-                </g>
-              </svg>
-              <p class="demo-legend" id="demo-legend"><strong>OTS</strong> over-the-shoulder &nbsp;·&nbsp; <strong>CU</strong> close-up</p>
-            </div>
+          <div class="shot-grid" id="shot-grid" aria-live="polite">
+            <figure class="shot-cell shot-input" data-shot="two-shot">
+              <figcaption><span class="shot-tag shot-tag--input">INPUT</span></figcaption>
+              <div class="shot-frame"><video playsinline loop preload="auto"></video><span class="screen-play" aria-hidden="true"></span></div>
+            </figure>
+            <div class="shot-gen" id="shot-gen"></div>
+          </div>
+          <div class="shot-foot">
+            <p id="shot-caption" class="shot-caption"></p>
+            <p class="demo-legend" id="demo-legend"></p>
           </div>
         </div>
       </div>
@@ -199,6 +114,33 @@
         <div id="compare-list" class="compare-list"></div>
       </div>
     </section>
+
+    <section id="method">
+      <div class="wrap">
+        <h2>Method</h2>
+        <div class="prose method-prose">
+          <p>When the source camera barely shows the lips, visual cues alone cannot tell a video model how the mouth should move in a new view. Our key observation is that <em>speech audio is view-invariant</em>: the same recorded speech constrains lip motion from any camera angle. We therefore ground generation in the audio. We fine-tune an audio-visual diffusion model to generate the new shot from the speech, which drives lip motion, and the source video, which carries the performance (timing, gestures, reactions). A single target frame only sets where the camera is.</p>
+        </div>
+        <figure class="method-figure">
+          <img src="assets/method/overview.jpg?v=fix138" alt="Method overview. Left: the source video and speech audio, a target frame, and a shot prompt feed an audio-visual diffusion model with LoRA, which outputs the new close-up. Right: speaker-aware audio gating maps speaking and silent labels from the source faces to the target frames and suppresses audio-to-video updates on silent faces." loading="lazy" decoding="async" />
+          <figcaption><strong>Left:</strong> inference pipeline. <strong>Right:</strong> speaker-aware audio gating. An active-speaker detector labels each source face as speaking or silent; attention correspondence matches each face to the target frame and tracks it through the generated frames, and the gate <em>G</em> suppresses audio-to-video updates on silent faces.</figcaption>
+        </figure>
+        <div class="method-split">
+          <div class="prose method-prose">
+            <h3>Audio-grounded in-context conditioning</h3>
+            <p>We build on LTX-2.3, a pretrained audio-visual diffusion transformer whose video and audio streams are joined by bidirectional cross-attention, so it already learned to synchronize lips with speech. We keep that ability and feed the speech in as clean audio tokens at timestep 0: at every denoising step, audio-to-video cross-attention drives the lips of the new shot from the recorded speech, even for faces the source camera never saw clearly. The source video enters the same way, as clean tokens concatenated with the target sequence, so the target tokens copy the performance; the target frame is simply the clean first latent. We generate only the video stream and pair it with the original audio, so new shots cut directly against the recorded sound.</p>
+            <h3>Training</h3>
+            <p>We train LoRA adapters on the video stream with a flow-matching objective, using synchronized multi-view recordings that range from full-body motion to talking faces and multi-person conversations. Each pair takes one view as the source and another as the target, with targets cropped to varied shot sizes and types so the model learns diverse framings.</p>
+            <h3>Speaker-aware audio gating</h3>
+          <p>Audio-to-video cross-attention updates every face from the same speech, so silent listeners start mouthing the speaker&rsquo;s words. We call this speech leakage. A training-free module removes it at inference. An active-speaker detector labels who speaks in each source frame. The model&rsquo;s own attention then matches each source face to the target frame and tracks it through the still-noisy generated frames, with no extra face detector or re-identification model. The resulting gate is 0 on silent faces and 1 everywhere else, and it scales the audio-to-video updates, so speech drives only the faces that are speaking while listener reactions and body motion are left untouched.</p>
+          </div>
+          <figure class="method-figure method-figure--arch">
+            <img src="assets/method/architecture.png?v=fix138" alt="LTX-2.3 dual-stream block. Video stream: self-attention, text-to-video cross-attention, audio-to-video cross-attention gated by G, and FFN, with LoRA adapters. Audio stream: self-attention, text-to-audio and video-to-audio cross-attention, and FFN. Inputs: target frame, noisy target, and source tokens concatenated; text; clean audio tokens." loading="lazy" decoding="async" />
+            <figcaption>Conditioning tokens are injected in context, LoRA adapters train the video stream, and the speaker-aware gate <em>G</em> scales the audio-to-video residuals at inference.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="disclaimer">
     <div class="wrap">
@@ -208,9 +150,10 @@
   <script>
     window.DEMO_CONFIG = {
       defaultScene: "up1",
-      scenes: ["up1", "panda", "singin2", "couch1", "hsm", "lalaland", "favorite", "stagebw", "couch2", "twinpeaks", "harry", "sunshine"],
+      scenes: ["up1", "panda", "singin2", "couch1", "hsm", "lalaland", "stagebw", "couch2", "twinpeaks", "harry", "sunshine", "blood", "basterds"],
     };
   </script>
-  <script src="js/main.js?v=fix117"></script>
+  <script src="js/main.js?v=fix138"></script>
+  <script src="js/demo-grid.js?v=fix138"></script>
 </body>
 </html>
