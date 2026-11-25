@@ -363,7 +363,7 @@ function sceneBase() {
   return SCENES[currentScene].base;
 }
 
-const ASSET = "v=fix125";
+const ASSET = "v=fix140";
 const DEMO_CONFIG = window.DEMO_CONFIG || null;
 
 function shotVideo(id) {
@@ -604,6 +604,50 @@ function cell(src, caption, kind) {
     </div>
     <figcaption>${caption}</figcaption>
   </figure>`;
+}
+
+// Zoomed view of the source: the source's own pixels inside the requested framing (box = [x, y, size] as fractions
+// of the source frame, same aspect). Drawn live from whatever the source cell shows: the playing video, the scrub
+// frame, or the poster before anything loads. Kept out of .compare-cell so bindRow's playback code ignores it.
+function zoomCell() {
+  return `<figure class="zoom-cell"><div class="frame"><canvas width="640" height="360" aria-label="Source, zoomed into the requested framing"></canvas></div><figcaption>Source, zoomed</figcaption></figure>`;
+}
+
+function bindZoom(row, clip) {
+  const [bx, by, bw] = clip.box;
+  const src = row.querySelector(".compare-cell.source");
+  const frame = src.querySelector(".frame");
+  const box = document.createElement("div");
+  box.className = "zoom-box";
+  Object.assign(box.style, { left: `${bx * 100}%`, top: `${by * 100}%`, width: `${bw * 100}%`, height: `${bw * 100}%` });
+  frame.appendChild(box);
+  const video = src.querySelector("video");
+  const scrub = src.querySelector("canvas");
+  const poster = new Image();
+  poster.src = video.getAttribute("poster");
+  const out = row.querySelector(".zoom-cell canvas");
+  const ctx = out.getContext("2d");
+  let visible = false;
+  let raf = 0;
+  const pick = () => {
+    if (video.readyState >= 2 && (src.classList.contains("is-playing") || !src.classList.contains("has-strip"))) return [video, video.videoWidth, video.videoHeight];
+    if (src.classList.contains("has-strip") && scrub.width) return [scrub, scrub.width, scrub.height];
+    if (poster.naturalWidth) return [poster, poster.naturalWidth, poster.naturalHeight];
+    return null;
+  };
+  const draw = () => {
+    const p = pick();
+    if (p) {
+      const [el, W, H] = p;
+      try { ctx.drawImage(el, bx * W, by * H, bw * W, bw * H, 0, 0, out.width, out.height); } catch (_) {}
+    }
+    raf = visible ? requestAnimationFrame(draw) : 0;
+  };
+  poster.addEventListener("load", draw);
+  new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
+    if (visible && !raf) raf = requestAnimationFrame(draw);
+  }, { threshold: 0.05 }).observe(row);
 }
 
 function bindRow(row) {
@@ -916,6 +960,7 @@ fetch(`js/compare.json?${ASSET}`)
       </div>
       <div class="compare-grid">
         ${cell(c.source, "Source", "source")}
+        ${c.box ? zoomCell() : ""}
         ${cell(c.ours, "Ours", "ours")}
         ${cell(c.wan3, "Wan 3.0", "wan3")}
         ${cell(c.h3, "H3", "h3")}
@@ -924,6 +969,7 @@ fetch(`js/compare.json?${ASSET}`)
       )
       .join("");
     host.querySelectorAll(".compare-row").forEach(bindRow);
+    host.querySelectorAll(".compare-row").forEach((row, i) => clips[i].box && bindZoom(row, clips[i]));
   })
   .catch(() => {});
 }

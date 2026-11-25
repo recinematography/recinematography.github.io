@@ -1065,6 +1065,47 @@ h3 {
   gap: 8px;
 }
 
+.compare-grid:has(.zoom-cell) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* Zoomed source view and the matching box on the source */
+.zoom-cell {
+  margin: 0;
+  min-width: 0;
+}
+
+.zoom-cell .frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #1d1d1f;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 0 0 2px #f2b705;
+}
+
+.zoom-cell canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.zoom-cell figcaption {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.zoom-box {
+  position: absolute;
+  z-index: 3;
+  border: 2px solid #f2b705;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
 .compare-cell {
   margin: 0;
   min-width: 0;
@@ -1179,7 +1220,8 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .compare-grid {
+  .compare-grid,
+  .compare-grid:has(.zoom-cell) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
   }
@@ -1379,8 +1421,9 @@ h3 {
 }
 
 @media (max-width: 480px) {
-  /* Keep a 2x2 grid on phones so source, ours and baselines stay side by side */
-  .compare-grid {
+  /* Keep two columns on phones so source, ours and baselines stay side by side */
+  .compare-grid,
+  .compare-grid:has(.zoom-cell) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

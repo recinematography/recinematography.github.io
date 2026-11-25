@@ -8,7 +8,12 @@
     "ours": "videos/compare/scale1000_CwehLKeBRI4_pfull_c362/ours.mp4",
     "wan3": "videos/compare/scale1000_CwehLKeBRI4_pfull_c362/wan3.mp4",
     "h3": "videos/compare/scale1000_CwehLKeBRI4_pfull_c362/h3.mp4",
-    "target": "videos/compare/scale1000_CwehLKeBRI4_pfull_c362/target.png"
+    "target": "videos/compare/scale1000_CwehLKeBRI4_pfull_c362/target.png",
+    "box": [
+      0.45,
+      0.12,
+      0.3
+    ]
   },
   {
     "id": "replay__SC-1043_07_DSLR-2_to_DSLR-1_mcu",
@@ -19,7 +24,12 @@
     "ours": "videos/compare/replay__SC-1043_07_DSLR-2_to_DSLR-1_mcu/ours.mp4",
     "wan3": "videos/compare/replay__SC-1043_07_DSLR-2_to_DSLR-1_mcu/wan3.mp4",
     "h3": "videos/compare/replay__SC-1043_07_DSLR-2_to_DSLR-1_mcu/h3.mp4",
-    "target": "videos/compare/replay__SC-1043_07_DSLR-2_to_DSLR-1_mcu/target.png"
+    "target": "videos/compare/replay__SC-1043_07_DSLR-2_to_DSLR-1_mcu/target.png",
+    "box": [
+      0.36,
+      0.25,
+      0.44
+    ]
   },
   {
     "id": "072a7cbe4592d3f3_e26f9ca35883",
@@ -30,7 +40,12 @@
     "ours": "videos/compare/072a7cbe4592d3f3_e26f9ca35883/ours.mp4",
     "wan3": "videos/compare/072a7cbe4592d3f3_e26f9ca35883/wan3.mp4",
     "h3": "videos/compare/072a7cbe4592d3f3_e26f9ca35883/h3.mp4",
-    "target": "videos/compare/072a7cbe4592d3f3_e26f9ca35883/target.png"
+    "target": "videos/compare/072a7cbe4592d3f3_e26f9ca35883/target.png",
+    "box": [
+      0.15,
+      0.0,
+      0.85
+    ]
   },
   {
     "id": "scale6000_l5YRkLWhQLY_pfull_c0175",
@@ -41,7 +56,12 @@
     "ours": "videos/compare/scale6000_l5YRkLWhQLY_pfull_c0175/ours.mp4",
     "wan3": "videos/compare/scale6000_l5YRkLWhQLY_pfull_c0175/wan3.mp4",
     "h3": "videos/compare/scale6000_l5YRkLWhQLY_pfull_c0175/h3.mp4",
-    "target": "videos/compare/scale6000_l5YRkLWhQLY_pfull_c0175/target.jpg"
+    "target": "videos/compare/scale6000_l5YRkLWhQLY_pfull_c0175/target.jpg",
+    "box": [
+      0.0,
+      0.37,
+      0.18
+    ]
   },
   {
     "id": "scale6000_gB75xX3KrpQ_pfull_c0135",
@@ -52,6 +72,11 @@
     "ours": "videos/compare/scale6000_gB75xX3KrpQ_pfull_c0135/ours.mp4",
     "wan3": "videos/compare/scale6000_gB75xX3KrpQ_pfull_c0135/wan3.mp4",
     "h3": "videos/compare/scale6000_gB75xX3KrpQ_pfull_c0135/h3.mp4",
-    "target": "videos/compare/scale6000_gB75xX3KrpQ_pfull_c0135/target.jpg"
+    "target": "videos/compare/scale6000_gB75xX3KrpQ_pfull_c0135/target.jpg",
+    "box": [
+      0.55,
+      0.15,
+      0.2
+    ]
   }
 ]
