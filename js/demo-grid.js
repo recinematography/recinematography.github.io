@@ -150,8 +150,8 @@
     genWrap.innerHTML = ordered
       .map(
         (s) => `<figure class="shot-cell" data-shot="${s}">
-          <figcaption><span class="shot-tag shot-tag--gen">GENERATED: ${labelFor[s]}</span></figcaption>
-          <div class="shot-frame"><video playsinline loop muted preload="auto" poster="${poster(id, s)}" src="${src(id, s)}"></video></div></figure>`
+          <div class="shot-frame"><video playsinline loop muted preload="auto" poster="${poster(id, s)}" src="${src(id, s)}"></video>
+          <figcaption class="shot-label">${labelFor[s]}</figcaption></div></figure>`
       )
       .join("");
     if (caption) caption.textContent = SCENES[id].title || "";

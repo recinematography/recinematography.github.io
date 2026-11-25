@@ -7,7 +7,7 @@
   <meta name="description" content="Audio-grounded shot synthesis for dialogue re-cinematography. Synthesize cinematic multi-camera coverage from a single recorded take." />
   <meta name="author" content="Anthony Chen, Naomi Ken Korem, Matan Ben-Yosef, Tavi Halperin, Urska Jelercic, Ofir Bibi, Daniel Cohen-Or, Or Patashnik, Maneesh Agrawala" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/style.css?v=fix138" />
+  <link rel="stylesheet" href="css/style.css?v=fix139" />
 </head>
 <body class="page-public">
   <main>
@@ -30,8 +30,9 @@
         <p class="author-note"><sup>*</sup>Work done during a visit to Stanford University and an internship at LTX.</p>
         <!-- Links: set href and remove aria-disabled / is-soon when the paper and code are public. -->
         <div class="link-buttons">
-          <a class="link-btn is-soon" href="#" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Paper</span></a>
-          <a class="link-btn is-soon" href="#" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span>Code</span></a>
+          <a class="link-btn" href="http://arxiv.org/abs/2611.33147" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>arXiv</span></a>
+          <a class="link-btn" href="https://arxiv.org/pdf/2611.33147" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PDF</span></a>
+          <a class="link-btn" href="https://github.com/recinematography/one-take-many-cameras" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span>Code</span></a>
         </div>
       </div>
     </header>
@@ -48,8 +49,8 @@
     <section id="coverage">
       <div class="wrap demo-wrap">
         <div class="demo-heading">
-          <h2>Interactive demo</h2>
-          <p class="lede">One input take, every generated shot side by side · click any view to play or pause them together.</p>
+          <h2>Results</h2>
+          <p class="lede">Target shot first frames are extracted from film itself or generated with <a href='https://openai.com/index/introducing-chatgpt-images-2-0/'>GPT Image 2.0</a>.</p>
         </div>
         <div class="demo-shell">
           <div class="demo-bar">
@@ -97,12 +98,13 @@
             <figure class="shot-cell shot-input" data-shot="two-shot">
               <figcaption><span class="shot-tag shot-tag--input">INPUT</span></figcaption>
               <div class="shot-frame"><video playsinline loop preload="auto"></video><span class="screen-play" aria-hidden="true"></span></div>
+              <p id="shot-caption" class="shot-caption"></p>
             </figure>
-            <div class="shot-gen" id="shot-gen"></div>
-          </div>
-          <div class="shot-foot">
-            <p id="shot-caption" class="shot-caption"></p>
-            <p class="demo-legend" id="demo-legend"></p>
+            <div class="shot-gen-col">
+              <div class="shot-gen-head"><span class="shot-tag shot-tag--gen">GENERATED</span></div>
+              <div class="shot-gen" id="shot-gen"></div>
+              <p class="demo-legend" id="demo-legend"></p>
+            </div>
           </div>
         </div>
       </div>
@@ -110,7 +112,10 @@
 
     <section id="results">
       <div class="wrap wide">
-        <h2>Comparisons</h2>
+        <div class="demo-heading">
+          <h2>Comparisons</h2>
+          <p class="lede">All methods condition on the same video, audio, image and shot description as prompt.</p>
+        </div>
         <div id="compare-list" class="compare-list"></div>
       </div>
     </section>
@@ -122,22 +127,35 @@
           <p>When the source camera barely shows the lips, visual cues alone cannot tell a video model how the mouth should move in a new view. Our key observation is that <em>speech audio is view-invariant</em>: the same recorded speech constrains lip motion from any camera angle. We therefore ground generation in the audio. We fine-tune an audio-visual diffusion model to generate the new shot from the speech, which drives lip motion, and the source video, which carries the performance (timing, gestures, reactions). A single target frame only sets where the camera is.</p>
         </div>
         <figure class="method-figure">
-          <img src="assets/method/overview.jpg?v=fix138" alt="Method overview. Left: the source video and speech audio, a target frame, and a shot prompt feed an audio-visual diffusion model with LoRA, which outputs the new close-up. Right: speaker-aware audio gating maps speaking and silent labels from the source faces to the target frames and suppresses audio-to-video updates on silent faces." loading="lazy" decoding="async" />
+          <img src="assets/method/overview.jpg?v=fix139" alt="Method overview. Left: the source video and speech audio, a target frame, and a shot prompt feed an audio-visual diffusion model with LoRA, which outputs the new close-up. Right: speaker-aware audio gating maps speaking and silent labels from the source faces to the target frames and suppresses audio-to-video updates on silent faces." loading="lazy" decoding="async" />
           <figcaption><strong>Left:</strong> inference pipeline. <strong>Right:</strong> speaker-aware audio gating. An active-speaker detector labels each source face as speaking or silent; attention correspondence matches each face to the target frame and tracks it through the generated frames, and the gate <em>G</em> suppresses audio-to-video updates on silent faces.</figcaption>
         </figure>
         <div class="method-split">
           <div class="prose method-prose">
             <h3>Audio-grounded in-context conditioning</h3>
             <p>We build on LTX-2.3, a pretrained audio-visual diffusion transformer whose video and audio streams are joined by bidirectional cross-attention, so it already learned to synchronize lips with speech. We keep that ability and feed the speech in as clean audio tokens at timestep 0: at every denoising step, audio-to-video cross-attention drives the lips of the new shot from the recorded speech, even for faces the source camera never saw clearly. The source video enters the same way, as clean tokens concatenated with the target sequence, so the target tokens copy the performance; the target frame is simply the clean first latent. We generate only the video stream and pair it with the original audio, so new shots cut directly against the recorded sound.</p>
-            <h3>Training</h3>
-            <p>We train LoRA adapters on the video stream with a flow-matching objective, using synchronized multi-view recordings that range from full-body motion to talking faces and multi-person conversations. Each pair takes one view as the source and another as the target, with targets cropped to varied shot sizes and types so the model learns diverse framings.</p>
             <h3>Speaker-aware audio gating</h3>
           <p>Audio-to-video cross-attention updates every face from the same speech, so silent listeners start mouthing the speaker&rsquo;s words. We call this speech leakage. A training-free module removes it at inference. An active-speaker detector labels who speaks in each source frame. The model&rsquo;s own attention then matches each source face to the target frame and tracks it through the still-noisy generated frames, with no extra face detector or re-identification model. The resulting gate is 0 on silent faces and 1 everywhere else, and it scales the audio-to-video updates, so speech drives only the faces that are speaking while listener reactions and body motion are left untouched.</p>
           </div>
           <figure class="method-figure method-figure--arch">
-            <img src="assets/method/architecture.png?v=fix138" alt="LTX-2.3 dual-stream block. Video stream: self-attention, text-to-video cross-attention, audio-to-video cross-attention gated by G, and FFN, with LoRA adapters. Audio stream: self-attention, text-to-audio and video-to-audio cross-attention, and FFN. Inputs: target frame, noisy target, and source tokens concatenated; text; clean audio tokens." loading="lazy" decoding="async" />
+            <img src="assets/method/architecture.png?v=fix139" alt="LTX-2.3 dual-stream block. Video stream: self-attention, text-to-video cross-attention, audio-to-video cross-attention gated by G, and FFN, with LoRA adapters. Audio stream: self-attention, text-to-audio and video-to-audio cross-attention, and FFN. Inputs: target frame, noisy target, and source tokens concatenated; text; clean audio tokens." loading="lazy" decoding="async" />
             <figcaption>Conditioning tokens are injected in context, LoRA adapters train the video stream, and the speaker-aware gate <em>G</em> scales the audio-to-video residuals at inference.</figcaption>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="bibtex">
+      <div class="wrap">
+        <h2>BibTeX</h2>
+        <div class="bibtex">
+          <button type="button" class="bibtex-copy" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(() => { this.textContent = 'Copied'; setTimeout(() => (this.textContent = 'Copy'), 1500); })">Copy</button>
+<pre><code>@article{chen2026onetake,
+  title   = {One Take, Many Cameras: Audio-Grounded Shot Synthesis for Dialogue Re-Cinematography},
+  author  = {Chen, Anthony and Ken Korem, Naomi and Ben-Yosef, Matan and Halperin, Tavi and Jelercic, Urska and Bibi, Ofir and Cohen-Or, Daniel and Patashnik, Or and Agrawala, Maneesh},
+  journal = {arXiv preprint arXiv:2611.33147},
+  year    = {2026}
+}</code></pre>
         </div>
       </div>
     </section>
@@ -153,7 +171,7 @@
       scenes: ["up1", "panda", "singin2", "couch1", "hsm", "lalaland", "stagebw", "couch2", "twinpeaks", "harry", "sunshine", "blood", "basterds"],
     };
   </script>
-  <script src="js/main.js?v=fix138"></script>
-  <script src="js/demo-grid.js?v=fix138"></script>
+  <script src="js/main.js?v=fix139"></script>
+  <script src="js/demo-grid.js?v=fix139"></script>
 </body>
 </html>

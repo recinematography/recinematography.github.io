@@ -917,7 +917,7 @@ fetch(`js/compare.json?${ASSET}`)
       <div class="compare-grid">
         ${cell(c.source, "Source", "source")}
         ${cell(c.ours, "Ours", "ours")}
-        ${cell(c.wan3, "WAN3", "wan3")}
+        ${cell(c.wan3, "Wan 3.0", "wan3")}
         ${cell(c.h3, "H3", "h3")}
       </div>
     </article>`
