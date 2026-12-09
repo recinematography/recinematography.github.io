@@ -50,10 +50,6 @@ const SCENES = {
     title: "Singin' in the Rain — Piano (1952)",
     base: "videos/demo_scenes/singin3",
   },
-  up1: {
-    title: "Up (2009)",
-    base: "videos/demo_scenes/up1",
-  },
   twinpeaks: {
     title: "West Side Story (1961)",
     base: "videos/demo_scenes/twinpeaks",

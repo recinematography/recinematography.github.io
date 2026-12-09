@@ -16,7 +16,6 @@
   // "left"/"right" is where the framed person stands in the input take.
   // Each entry lists the generated shots in display order: [file, label].
   const SHOT_LABELS = {
-    up1: [["cu-a", "MCU, left"], ["cu-b", "MCU, right"], ["ots-b", "OTS onto right"], ["ots-a", "OTS onto left"]],
     panda: [["cu-a", "MS, left"], ["cu-b", "MS, right"], ["ots-b", "OTS onto left"], ["ots-a", "OTS onto right"]],
     harry: [["cu-a", "MCU, left"], ["cu-b", "MCU, right"], ["ots-b", "OTS onto left"], ["ots-a", "OTS onto right"]],
     sunshine: [["cu-a", "MCU, left"], ["cu-b", "MCU, right"], ["ots-b", "OTS onto left"], ["ots-a", "OTS onto right"]],
@@ -34,7 +33,6 @@
   // cut where the clip cuts ("…"). Song scenes show a music cue instead of lyrics.
   const MUSIC = "music";
   const SUBTITLES = {
-    up1: [[0.0, 1.34, "If I get it,"], [1.46, 3.84, "I will become a Senior Wilderness…"]],
     panda: [[0.0, 2.7, "You may wish for an apple or an orange,"], [3.12, 3.84, "but you…"]],
     harry: [[0.0, 1.68, "We’re just going to be friends, okay?"], [1.96, 3.48, "Great, friends. It’s the best thing."]],
     sunshine: [[0.0, 1.36, "…looking for my own peace of mind."], [2.16, 3.24, "Don’t assign me yours."]],
@@ -172,7 +170,7 @@
   grid.addEventListener("click", () => setPlaying(!playing));
   document.querySelectorAll(".scene-tab[data-scene]").forEach((tab) => tab.addEventListener("click", () => render(tab.dataset.scene)));
 
-  const initial = document.querySelector(".scene-tab.on")?.dataset.scene || window.DEMO_CONFIG?.defaultScene || "up1";
+  const initial = document.querySelector(".scene-tab.on")?.dataset.scene || window.DEMO_CONFIG?.defaultScene || "panda";
   grid.classList.add("is-paused");
   render(initial);
 })();
