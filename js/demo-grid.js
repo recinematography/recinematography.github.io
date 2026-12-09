@@ -170,7 +170,7 @@
   grid.addEventListener("click", () => setPlaying(!playing));
   document.querySelectorAll(".scene-tab[data-scene]").forEach((tab) => tab.addEventListener("click", () => render(tab.dataset.scene)));
 
-  const initial = document.querySelector(".scene-tab.on")?.dataset.scene || window.DEMO_CONFIG?.defaultScene || "panda";
+  const initial = document.querySelector(".scene-tab.on")?.dataset.scene || window.DEMO_CONFIG?.defaultScene || "basterds";
   grid.classList.add("is-paused");
   render(initial);
 })();
